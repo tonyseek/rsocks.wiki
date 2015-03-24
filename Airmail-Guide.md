@@ -6,11 +6,11 @@ pip install -U rsocks  # or "easy_install -U rsocks" / "pipsi install rsocks"
 
 ``` shell
 $ which rsocks
-/Users/tonyseek/.local/bin/rsocks
+/usr/local/bin/rsocks
 ```
 
 ``` shell
-$ cat ~/.rsocks.toml
+$ nano /usr/local/etc/rsocks.toml
 [servers.imap]
 proxy = "socks5://localhost:1080"
 listen_port = 5993
@@ -25,7 +25,7 @@ upstream_host = "smtp.gmail.com"
 upstream_port = 465
 upstream_ssl = true
 
-$ cat ~/Library/LaunchAgents/com.tonyseek.rsocks.plist
+$ nano ~/Library/LaunchAgents/com.tonyseek.rsocks.plist
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -34,9 +34,9 @@ $ cat ~/Library/LaunchAgents/com.tonyseek.rsocks.plist
     <string>com.tonyseek.rsocks</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/tonyseek/.local/bin/rsocks</string>
+        <string>/usr/local/bin/rsocks</string>
         <string>--config</string>
-        <string>/Users/tonyseek/.rsocks.toml</string>
+        <string>/usr/local/etc/rsocks.toml</string>
     </array>
     <key>KeepAlive</key>
     <true/>
@@ -57,4 +57,4 @@ python2.7 39008 tonyseek    4u  IPv4 0x5e113b6a7b86dec7      0t0  TCP localhost:
 
 ## Step 3 - Airmail Configuration
 
-![Airmail Preferences](https://github.com/tonyseek/rsocks/raw/master/examples/airmail-screenshot.png)
+![Airmail Preferences](https://github.com/tonyseek/rsocks/raw/master/misc/screenshots/airmail-settings.png)
